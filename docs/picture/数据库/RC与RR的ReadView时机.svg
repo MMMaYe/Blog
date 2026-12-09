@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif">
+  <defs>
+    <marker id="tick-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#90a4ae"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="700" fill="#f8f9fa"/>
+
+  <text x="600" y="44" text-anchor="middle" font-size="23" font-weight="bold" fill="#2c3e50">RC 与 RR 的差别：ReadView 什么时候生成</text>
+  <text x="600" y="70" text-anchor="middle" font-size="12.5" fill="#7f8c8d">同一段并发时序，两种隔离级别读到不同结果；差别不在 Undo Log，而在快照的生命周期</text>
+
+  <!-- 时间轴 -->
+  <text x="380" y="106" text-anchor="middle" font-size="12" font-weight="bold" fill="#546e7a">t1　第一次 SELECT</text>
+  <text x="720" y="106" text-anchor="middle" font-size="12" font-weight="bold" fill="#546e7a">t2　B 提交</text>
+  <text x="1000" y="106" text-anchor="middle" font-size="12" font-weight="bold" fill="#546e7a">t3　第二次 SELECT</text>
+
+  <line x1="380" y1="120" x2="380" y2="560" stroke="#b0bec5" stroke-width="1.2" stroke-dasharray="5,4"/>
+  <line x1="720" y1="120" x2="720" y2="560" stroke="#b0bec5" stroke-width="1.2" stroke-dasharray="5,4"/>
+  <line x1="1000" y1="120" x2="1000" y2="560" stroke="#b0bec5" stroke-width="1.2" stroke-dasharray="5,4"/>
+
+  <!-- 时间箭头 -->
+  <line x1="230" y1="122" x2="1160" y2="122" stroke="#90a4ae" stroke-width="1.5" marker-end="url(#tick-ar)"/>
+  <text x="1160" y="112" text-anchor="end" font-size="10.5" fill="#90a4ae">时间 →</text>
+
+  <!-- ============ 事务 A：RR ============ -->
+  <rect x="36" y="168" width="170" height="64" rx="8" fill="#e8f4fd" stroke="#4a90d9" stroke-width="1.8"/>
+  <text x="121" y="194" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a5276">事务 A（RR）</text>
+  <text x="121" y="216" text-anchor="middle" font-size="10.5" fill="#2874a6">trx 400</text>
+
+  <line x1="220" y1="200" x2="1150" y2="200" stroke="#4a90d9" stroke-width="2"/>
+  <circle cx="380" cy="200" r="6" fill="#4a90d9"/>
+  <circle cx="1000" cy="200" r="6" fill="#4a90d9"/>
+  <text x="392" y="190" font-size="11" fill="#1a5276">创建 RV1（m_ids=[200]）</text>
+  <text x="1012" y="190" font-size="11" fill="#1a5276">复用 RV1</text>
+
+  <rect x="760" y="212" width="390" height="40" rx="6" fill="#e8f5e9" stroke="#a5d6a7"/>
+  <text x="955" y="237" text-anchor="middle" font-size="11.5" fill="#1e6b23">两次都返回 age=23 → 可重复读</text>
+
+  <!-- ============ 事务 B：写事务 ============ -->
+  <rect x="36" y="308" width="170" height="64" rx="8" fill="#f3e5f5" stroke="#ab47bc" stroke-width="1.8"/>
+  <text x="121" y="334" text-anchor="middle" font-size="13" font-weight="bold" fill="#6a1b9a">事务 B（写）</text>
+  <text x="121" y="356" text-anchor="middle" font-size="10.5" fill="#8e24aa">trx 200</text>
+
+  <line x1="220" y1="340" x2="1150" y2="340" stroke="#ab47bc" stroke-width="2"/>
+  <circle cx="250" cy="340" r="6" fill="#ab47bc"/>
+  <text x="262" y="332" font-size="10.5" fill="#8e24aa">BEGIN</text>
+  <circle cx="340" cy="340" r="6" fill="#ab47bc"/>
+  <circle cx="720" cy="340" r="6" fill="#ab47bc"/>
+  <text x="398" y="362" font-size="11" fill="#6a1b9a">UPDATE age=24（未提交）</text>
+  <text x="732" y="330" font-size="11" fill="#6a1b9a">COMMIT</text>
+
+  <rect x="760" y="352" width="390" height="40" rx="6" fill="#f7f8f9" stroke="#dfe6e9"/>
+  <text x="955" y="377" text-anchor="middle" font-size="11" fill="#546e7a">t2 提交后，age=24 成为版本链上的新版本</text>
+
+  <!-- ============ 事务 C：RC ============ -->
+  <rect x="36" y="448" width="170" height="64" rx="8" fill="#fff3e0" stroke="#f5a623" stroke-width="1.8"/>
+  <text x="121" y="474" text-anchor="middle" font-size="13" font-weight="bold" fill="#b9770e">事务 C（RC）</text>
+  <text x="121" y="496" text-anchor="middle" font-size="10.5" fill="#c77b1a">trx 401</text>
+
+  <line x1="220" y1="480" x2="1150" y2="480" stroke="#f5a623" stroke-width="2"/>
+  <circle cx="380" cy="480" r="6" fill="#f5a623"/>
+  <circle cx="1000" cy="480" r="6" fill="#f5a623"/>
+  <text x="392" y="470" font-size="11" fill="#b9770e">创建 RV2（m_ids=[200]）</text>
+  <text x="1012" y="470" font-size="11" fill="#b9770e">重新生成 RV3</text>
+
+  <rect x="760" y="492" width="390" height="40" rx="6" fill="#fff8e1" stroke="#f5d78e"/>
+  <text x="955" y="517" text-anchor="middle" font-size="11.5" fill="#9a6700">第一次 23，第二次 24 → 不可重复读</text>
+
+  <!-- ============ 结论 ============ -->
+  <rect x="36" y="588" width="1128" height="88" rx="10" fill="#eef4fb" stroke="#b7cde6" stroke-width="1.5"/>
+  <text x="56" y="616" font-size="12.5" font-weight="bold" fill="#1a5276">ReadView 的创建时机 = 隔离级别的语义：RR 一个事务一个快照，RC 一条语句一个快照。</text>
+  <text x="56" y="642" font-size="11" fill="#5d6d7e">两种模式都靠 Undo Log 回溯旧版本、都不加锁；RC 每次换新快照，所以能看到别的事务在两次查询之间提交的新数据。</text>
+  <text x="56" y="664" font-size="11" fill="#5d6d7e">注意：ReadView 只作用于快照读；SELECT … FOR UPDATE / UPDATE / DELETE 是当前读，永远读最新版本并加锁。</text>
+</svg>

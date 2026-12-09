@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 1060" width="1320" height="1060" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#666"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#9c27b0"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#c0392b"/>
+    </marker>
+    <marker id="arrow-pink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#e91e63"/>
+    </marker>
+  </defs>
+
+  <!-- 背景 -->
+  <rect x="0" y="0" width="1320" height="1060" fill="#f8f9fa"/>
+
+  <!-- 主标题 -->
+  <text x="660" y="38" text-anchor="middle" font-size="22" font-weight="bold" fill="#2c3e50">InnoDB Undo Log 组织形式</text>
+  <text x="660" y="60" text-anchor="middle" font-size="13" fill="#7f8c8d">逻辑层级：Undo Tablespace → Rollback Segment → Slot / Undo Log Segment → Undo Page → Undo Log Record</text>
+
+  <!-- ==================== 区域 A：逻辑归属层级 ==================== -->
+  <rect x="30" y="78" width="620" height="462" rx="10" fill="#f0f4f8" stroke="#ccc" stroke-width="1.5"/>
+  <text x="50" y="106" font-size="15" font-weight="bold" fill="#34495e">逻辑归属层级</text>
+
+  <!-- Undo Tablespace -->
+  <rect x="50" y="118" width="580" height="407" rx="8" fill="#e8f4fd" stroke="#4a90d9" stroke-width="2"/>
+  <text x="70" y="146" font-size="16" font-weight="bold" fill="#1a5276">Undo Tablespace（撤销表空间）</text>
+  <text x="70" y="166" font-size="11" fill="#5d6d7e">最多 127 个</text>
+
+  <!-- Rollback Segment 0 -->
+  <rect x="75" y="183" width="530" height="160" rx="6" fill="#fff3e0" stroke="#f5a623" stroke-width="1.5"/>
+  <text x="90" y="206" font-size="14" font-weight="bold" fill="#7e5109">Rollback Segment 0（回滚段）</text>
+  <text x="90" y="223" font-size="10" fill="#a04000">最多 128 个/表空间（innodb_rollback_segments）</text>
+
+  <!-- Slot 网格 -->
+  <rect x="90" y="238" width="54" height="50" rx="4" fill="#e8f5e9" stroke="#4caf50" stroke-width="1.5"/>
+  <text x="117" y="268" text-anchor="middle" font-size="11" fill="#2e7d32">S0</text>
+
+  <rect x="150" y="238" width="54" height="50" rx="4" fill="#e8f5e9" stroke="#4caf50" stroke-width="1.5"/>
+  <text x="177" y="268" text-anchor="middle" font-size="11" fill="#2e7d32">S1</text>
+
+  <!-- Slot 2 高亮 -->
+  <rect x="210" y="238" width="54" height="50" rx="4" fill="#c8e6c9" stroke="#388e3c" stroke-width="2.5"/>
+  <text x="237" y="268" text-anchor="middle" font-size="11" fill="#1b5e20" font-weight="bold">S2</text>
+
+  <rect x="270" y="238" width="54" height="50" rx="4" fill="#e8f5e9" stroke="#4caf50" stroke-width="1.5"/>
+  <text x="297" y="268" text-anchor="middle" font-size="11" fill="#2e7d32">S3</text>
+
+  <rect x="330" y="238" width="54" height="50" rx="4" fill="#e8f5e9" stroke="#4caf50" stroke-width="1.5"/>
+  <text x="357" y="268" text-anchor="middle" font-size="11" fill="#2e7d32">S4</text>
+
+  <rect x="390" y="238" width="54" height="50" rx="4" fill="#e8f5e9" stroke="#4caf50" stroke-width="1.5"/>
+  <text x="417" y="268" text-anchor="middle" font-size="11" fill="#2e7d32">S5</text>
+
+  <rect x="450" y="238" width="54" height="50" rx="4" fill="#e8f5e9" stroke="#4caf50" stroke-width="1.5"/>
+  <text x="477" y="268" text-anchor="middle" font-size="11" fill="#2e7d32">S6</text>
+
+  <rect x="510" y="238" width="54" height="50" rx="4" fill="#e8f5e9" stroke="#4caf50" stroke-width="1.5"/>
+  <text x="537" y="268" text-anchor="middle" font-size="11" fill="#2e7d32">S7</text>
+
+  <text x="580" y="268" text-anchor="middle" font-size="14" fill="#888">...</text>
+
+  <!-- Slot 2 展开箭头 -->
+  <path d="M 264 263 C 350 263, 400 190, 500 190 C 580 190, 640 195, 690 195"
+        fill="none" stroke="#9c27b0" stroke-width="2" stroke-dasharray="6,3" marker-end="url(#arrow-purple)"/>
+  <rect x="430" y="185" width="52" height="20" rx="4" fill="#fff" stroke="#9c27b0" stroke-width="1"/>
+  <text x="456" y="200" text-anchor="middle" font-size="11" fill="#9c27b0">展开</text>
+
+  <!-- Rollback Segment 1 -->
+  <rect x="75" y="363" width="530" height="70" rx="6" fill="#fff3e0" stroke="#f5a623" stroke-width="1.5"/>
+  <text x="90" y="386" font-size="14" font-weight="bold" fill="#7e5109">Rollback Segment 1（回滚段）</text>
+  <text x="90" y="406" font-size="11" fill="#a04000">...</text>
+
+  <!-- Rollback Segment ... -->
+  <rect x="75" y="453" width="530" height="55" rx="6" fill="#fff3e0" stroke="#f5a623" stroke-width="1.5" stroke-dasharray="6,3"/>
+  <text x="90" y="476" font-size="13" font-weight="bold" fill="#7e5109">Rollback Segment ...（最多 127 个）</text>
+
+  <!-- ==================== 区域 B：Slot 2 展开细节 ==================== -->
+  <rect x="670" y="78" width="620" height="462" rx="10" fill="#f0f4f8" stroke="#ccc" stroke-width="1.5"/>
+  <text x="690" y="106" font-size="15" font-weight="bold" fill="#34495e">Slot 2 的展开：Undo Log Segment / Page / Record</text>
+
+  <!-- Undo Log Segment -->
+  <rect x="690" y="118" width="580" height="162" rx="8" fill="#f3e5f5" stroke="#9c27b0" stroke-width="2"/>
+  <text x="710" y="146" font-size="15" font-weight="bold" fill="#4a148c">Undo Log Segment（撤销日志段）</text>
+  <text x="710" y="166" font-size="11" fill="#6a1b9a">Slot 2 对应的段，由 Undo Page 链表组成</text>
+
+  <!-- Page 1 -->
+  <rect x="710" y="183" width="110" height="70" rx="4" fill="#ffebee" stroke="#e91e63" stroke-width="1.5"/>
+  <text x="765" y="223" text-anchor="middle" font-size="12" fill="#880e4f">Undo Page 1</text>
+
+  <!-- Page 2 -->
+  <rect x="850" y="183" width="110" height="70" rx="4" fill="#ffebee" stroke="#e91e63" stroke-width="1.5"/>
+  <text x="905" y="223" text-anchor="middle" font-size="12" fill="#880e4f">Undo Page 2</text>
+
+  <!-- ... -->
+  <rect x="990" y="183" width="80" height="70" rx="4" fill="#ffebee" stroke="#e91e63" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="1030" y="223" text-anchor="middle" font-size="14" fill="#880e4f">...</text>
+
+  <!-- 箭头 Page1 -> Page2 -->
+  <path d="M 820 218 L 848 218" stroke="#e91e63" stroke-width="1.5" marker-end="url(#arrow-pink)"/>
+  <!-- 箭头 Page2 -> ... -->
+  <path d="M 960 218 L 988 218" stroke="#e91e63" stroke-width="1.5" marker-end="url(#arrow-pink)"/>
+
+  <!-- Page 1 到内部展开的虚线箭头 -->
+  <path d="M 765 253 L 765 300 L 798 300" fill="none" stroke="#e91e63" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow-pink)"/>
+
+  <!-- Undo Page 内部 -->
+  <rect x="690" y="308" width="580" height="132" rx="8" fill="#ffebee" stroke="#e91e63" stroke-width="2"/>
+  <text x="710" y="336" font-size="15" font-weight="bold" fill="#880e4f">Undo Page 内部（以 Page 1 为例）</text>
+
+  <rect x="710" y="353" width="160" height="70" rx="4" fill="#fffde7" stroke="#fbc02d" stroke-width="1.5"/>
+  <text x="790" y="383" text-anchor="middle" font-size="12" fill="#f57f17">Undo Log</text>
+  <text x="790" y="403" text-anchor="middle" font-size="12" fill="#f57f17">Record 1</text>
+
+  <rect x="890" y="353" width="160" height="70" rx="4" fill="#fffde7" stroke="#fbc02d" stroke-width="1.5"/>
+  <text x="970" y="383" text-anchor="middle" font-size="12" fill="#f57f17">Undo Log</text>
+  <text x="970" y="403" text-anchor="middle" font-size="12" fill="#f57f17">Record 2</text>
+
+  <rect x="1070" y="353" width="80" height="70" rx="4" fill="#fffde7" stroke="#fbc02d" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="1110" y="393" text-anchor="middle" font-size="14" fill="#f57f17">...</text>
+
+  <!-- Record 结构 -->
+  <rect x="690" y="453" width="580" height="62" rx="8" fill="#fffde7" stroke="#fbc02d" stroke-width="2"/>
+  <text x="710" y="478" font-size="13" font-weight="bold" fill="#f57f17">Record 结构：事务ID | 操作类型 | 旧值数据 | 回滚指针 (DB_ROLL_PTR)</text>
+  <text x="710" y="498" font-size="11" fill="#888">DB_ROLL_PTR 指向该行更早的 Undo Log Record，形成版本链</text>
+
+  <!-- ==================== 区域 C：与数据行的关联 ==================== -->
+  <rect x="30" y="558" width="1260" height="472" rx="10" fill="#f0f4f8" stroke="#ccc" stroke-width="1.5"/>
+  <text x="50" y="588" font-size="15" font-weight="bold" fill="#34495e">与数据行的关联：DB_ROLL_PTR 与版本链</text>
+
+  <!-- 聚簇索引行 -->
+  <rect x="70" y="618" width="340" height="190" rx="8" fill="#e0f7fa" stroke="#00bcd4" stroke-width="2"/>
+  <text x="90" y="646" font-size="15" font-weight="bold" fill="#006064">聚簇索引行（当前版本）</text>
+  <text x="90" y="676" font-size="13" fill="#333">id = 1</text>
+  <text x="90" y="701" font-size="13" fill="#333">name = 'C'</text>
+  <text x="90" y="726" font-size="13" fill="#333">DB_TRX_ID = 100</text>
+  <text x="90" y="756" font-size="13" fill="#c0392b" font-weight="bold">DB_ROLL_PTR</text>
+  <path d="M 210 751 C 300 751, 400 700, 498 700" fill="none" stroke="#c0392b" stroke-width="2" marker-end="url(#arrow-red)"/>
+
+  <!-- Undo Log Record B -->
+  <rect x="500" y="618" width="340" height="190" rx="8" fill="#fffde7" stroke="#fbc02d" stroke-width="2"/>
+  <text x="520" y="646" font-size="15" font-weight="bold" fill="#f57f17">Undo Log Record（旧版本 B）</text>
+  <text x="520" y="676" font-size="13" fill="#333">name = 'B'</text>
+  <text x="520" y="701" font-size="13" fill="#333">DB_TRX_ID = 90</text>
+  <text x="520" y="731" font-size="13" fill="#c0392b" font-weight="bold">DB_ROLL_PTR</text>
+  <path d="M 640 726 C 730 726, 830 700, 928 700" fill="none" stroke="#c0392b" stroke-width="2" marker-end="url(#arrow-red)"/>
+
+  <!-- Undo Log Record A -->
+  <rect x="930" y="618" width="340" height="190" rx="8" fill="#fffde7" stroke="#fbc02d" stroke-width="2"/>
+  <text x="950" y="646" font-size="15" font-weight="bold" fill="#f57f17">Undo Log Record（旧版本 A）</text>
+  <text x="950" y="676" font-size="13" fill="#333">name = 'A'</text>
+  <text x="950" y="701" font-size="13" fill="#333">DB_TRX_ID = 80</text>
+  <text x="950" y="731" font-size="13" fill="#c0392b" font-weight="bold">DB_ROLL_PTR = NULL</text>
+
+  <!-- 说明文字 -->
+  <text x="70" y="858" font-size="13" fill="#555">通过 DB_ROLL_PTR 将同一行的历史版本串联成版本链。MVCC 一致性读沿版本链找到对当前 Read View 可见的旧版本。</text>
+  <text x="70" y="883" font-size="13" fill="#555">Undo Log 不负责检测写-写冲突；丢失更新仍需原子操作、当前读（LBCC）或应用层乐观锁来解决。</text>
+
+  <!-- 图例 -->
+  <rect x="70" y="918" width="20" height="15" fill="#e8f4fd" stroke="#4a90d9"/>
+  <text x="100" y="931" font-size="12" fill="#555">Undo Tablespace</text>
+  <rect x="230" y="918" width="20" height="15" fill="#fff3e0" stroke="#f5a623"/>
+  <text x="260" y="931" font-size="12" fill="#555">Rollback Segment</text>
+  <rect x="400" y="918" width="20" height="15" fill="#e8f5e9" stroke="#4caf50"/>
+  <text x="430" y="931" font-size="12" fill="#555">Undo Slot</text>
+  <rect x="530" y="918" width="20" height="15" fill="#f3e5f5" stroke="#9c27b0"/>
+  <text x="560" y="931" font-size="12" fill="#555">Undo Log Segment</text>
+  <rect x="710" y="918" width="20" height="15" fill="#ffebee" stroke="#e91e63"/>
+  <text x="740" y="931" font-size="12" fill="#555">Undo Page</text>
+  <rect x="840" y="918" width="20" height="15" fill="#fffde7" stroke="#fbc02d"/>
+  <text x="870" y="931" font-size="12" fill="#555">Undo Log Record</text>
+</svg>
