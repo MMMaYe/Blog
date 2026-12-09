@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="560" viewBox="0 0 760 560" font-family="PingFang SC, Hiragino Sans GB, STHeiti, sans-serif">
+<title>MySQL 分层与一条查询的路径</title>
+<desc>客户端连接进入连接层（每连接一个前台线程），SQL 层依次经解析器、优化器、执行器，执行器通过 handler 接口调用 InnoDB 引擎层取行。</desc>
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#64748b"/></marker></defs>
+<rect width="760" height="560" fill="#ffffff"/>
+<text x="380.0" y="30" font-size="17" fill="#0f172a" text-anchor="middle" font-weight="bold">一条 SELECT 的路径：连接层 → SQL 层 → 引擎层</text>
+<rect x="280" y="50" width="200" height="40" rx="6" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="380" y="75" font-size="14" fill="#0f172a" text-anchor="middle" font-weight="normal">客户端连接</text>
+<path d="M 380 90 L 380 118" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr)"/>
+<rect x="230" y="120" width="300" height="44" rx="6" fill="#eff6ff" stroke="#334155" stroke-width="1.5"/>
+<text x="380" y="140" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">连接层：每连接一个前台线程</text>
+<text x="380" y="156" font-size="11" fill="#475569" text-anchor="middle" font-weight="normal">认证 / 线程缓存 / 会话状态</text>
+<path d="M 380 164 L 380 180 L 150 180 L 150 198" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr)"/>
+<rect x="60" y="200" width="180" height="44" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+<text x="150" y="220" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">解析器（SQL 层）</text>
+<text x="150" y="236" font-size="11" fill="#475569" text-anchor="middle" font-weight="normal">语法检查 / 预处理器</text>
+<path d="M 240 222 L 298 222" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr)"/>
+<rect x="300" y="200" width="180" height="44" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+<text x="390" y="220" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">优化器（SQL 层）</text>
+<text x="390" y="236" font-size="11" fill="#475569" text-anchor="middle" font-weight="normal">选访问路径 / 算成本</text>
+<path d="M 480 222 L 538 222" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr)"/>
+<rect x="540" y="200" width="180" height="44" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+<text x="630" y="220" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">执行器（SQL 层）</text>
+<text x="630" y="236" font-size="11" fill="#475569" text-anchor="middle" font-weight="normal">按计划调引擎取行</text>
+<path d="M 630 244 L 630 262 L 380 262 L 380 278" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr)"/>
+<rect x="230" y="280" width="300" height="44" rx="6" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+<text x="380" y="300" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="bold">handler 接口（引擎边界）</text>
+<text x="380" y="316" font-size="11" fill="#475569" text-anchor="middle" font-weight="normal">执行器与存储引擎的契约</text>
+<path d="M 380 324 L 380 352" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr)"/>
+<rect x="230" y="354" width="300" height="60" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="380" y="378" font-size="14" fill="#0f172a" text-anchor="middle" font-weight="bold">InnoDB（引擎层）</text>
+<text x="380" y="398" font-size="11" fill="#475569" text-anchor="middle" font-weight="normal">Buffer Pool / redo / undo / 锁（第 02、06–08 章）</text>
+<rect x="40" y="440" width="680" height="100" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="60" y="468" font-size="14" fill="#0f172a" text-anchor="start" font-weight="bold">读图说明</text>
+<text x="60" y="494" font-size="13" fill="#0f172a" text-anchor="start" font-weight="normal">· 箭头 = 一条查询的请求流向；SQL 层三框自左向右 = 解析 → 优化 → 执行。</text>
+<text x="60" y="518" font-size="13" fill="#0f172a" text-anchor="start" font-weight="bold">· 看完应得出：报错与耗时先归层——连接层 / SQL 层 / 引擎层，处置各不相同。</text>
+</svg>
