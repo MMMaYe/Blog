@@ -136,6 +136,13 @@ export default defineConfig({
         ]
       },
       {
+        text: '难点总结',
+        collapsed: false,
+        items: [
+          { text: 'T+1 异步合单优化', link: '/难点总结/T+1异步合单优化' }
+        ]
+      },
+      {
         text: '项目',
         collapsed: false,
         items: [
