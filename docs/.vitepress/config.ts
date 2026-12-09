@@ -107,8 +107,7 @@ export default defineConfig({
             items: [
               { text: 'Mysql理解', link: '/数据库/Mysql理解' },
               { text: 'Mysql数据库锁', link: '/数据库/Mysql数据库锁' },
-              { text: 'Mysql性能调优实践总结', link: '/数据库/Mysql性能调优实践总结' },
-              { text: '慢查询优化', link: '/数据库/慢查询优化' }
+              { text: 'Mysql性能调优实践总结', link: '/数据库/Mysql性能调优实践总结' }
             ]
           }
 //        ,
