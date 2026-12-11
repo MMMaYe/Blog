@@ -126,6 +126,7 @@ export default defineConfig({
           { text: '并发编程基础理解', link: '/并发编程/并发编程基础理解' },
           { text: 'Java多线程创建原理', link: '/并发编程/Java多线程创建原理' },
           { text: '线程安全问题和解决', link: '/并发编程/线程安全问题和解决' },
+          { text: 'ReentrantLock原理分析', link: '/并发编程/ReentrantLock原理分析' },
           { text: '线程池方方面面', link: '/并发编程/线程池方方面面' },
           { text: 'JUC篇', link: '/并发编程/JUC篇' }
         ]
