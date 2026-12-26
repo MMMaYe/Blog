@@ -1,22 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="MMMaYe 博客">
   <title>MMMaYe 博客</title>
   <defs>
-    <!-- 品牌蓝渐变：左上提亮、右下压深，保证在亮色与暗色页面底色上都有足够对比 -->
-    <linearGradient id="mmy-bg" x1="8" y1="2" x2="56" y2="62" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#7f95ff"/>
-      <stop offset="0.52" stop-color="#4d6bfe"/>
-      <stop offset="1" stop-color="#2b3ad1"/>
+    <!-- 墨蓝渐变：低饱和、深压度，只做上下明度差，不抢正文视线 -->
+    <linearGradient id="mmy-bg" x1="10" y1="4" x2="54" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#35496b"/>
+      <stop offset="0.55" stop-color="#25344c"/>
+      <stop offset="1" stop-color="#1a2434"/>
     </linearGradient>
-    <!-- 左上高光，给徽章一点体积感 -->
-    <radialGradient id="mmy-glow" cx="0.26" cy="0.1" r="0.85">
-      <stop offset="0" stop-color="#ffffff" stop-opacity="0.34"/>
-      <stop offset="0.55" stop-color="#ffffff" stop-opacity="0.05"/>
+    <!-- 极轻的顶部提亮，只为避免整块发闷，不做高光球 -->
+    <radialGradient id="mmy-glow" cx="0.3" cy="0.08" r="0.9">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.12"/>
+      <stop offset="0.6" stop-color="#ffffff" stop-opacity="0.02"/>
       <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
     </radialGradient>
-    <!-- 底部轻微压暗，避免整块蓝色发飘 -->
+    <!-- 底部轻微压暗，稳住重心 -->
     <linearGradient id="mmy-shade" x1="32" y1="38" x2="32" y2="64" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#13205f" stop-opacity="0"/>
-      <stop offset="1" stop-color="#13205f" stop-opacity="0.24"/>
+      <stop offset="0" stop-color="#0d1521" stop-opacity="0"/>
+      <stop offset="1" stop-color="#0d1521" stop-opacity="0.2"/>
     </linearGradient>
   </defs>
 
@@ -24,11 +24,11 @@
   <rect width="64" height="64" rx="15" fill="url(#mmy-glow)"/>
   <rect width="64" height="64" rx="15" fill="url(#mmy-shade)"/>
   <rect x="0.6" y="0.6" width="62.8" height="62.8" rx="14.4" fill="none"
-        stroke="#ffffff" stroke-opacity="0.18" stroke-width="1.2"/>
+        stroke="#ffffff" stroke-opacity="0.12" stroke-width="1.2"/>
 
   <!-- 单线手写 M：一笔连续写成，起笔与收笔落在底线上，
        两处竖笔带轻微外扩的弧，谷底略高于基线，像随手写下的签名。
        线宽按 24px 导航栏可读性取 6.2（4.8 在小尺寸会糊成虚影） -->
-  <path fill="none" stroke="#ffffff" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round"
+  <path fill="none" stroke="#f4f6fa" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round"
         d="M15.8 44.9c0-6.5.8-14.6 2.2-20.4 1-4.4 3.6-4.6 4.8-.2C24.6 30.4 27.6 38.4 32 38.4s7.4-8 9.2-14.1c1.2-4.4 3.8-4.2 4.8.2 1.4 5.8 2.2 13.9 2.2 20.4"/>
 </svg>
