@@ -658,10 +658,15 @@ public V get(Object key) {
 
 ## 五、好设计
 1、在`addCount`中：如果 baseCount 竞争严重，所有线程都反复 CAS 同一个位置，效率可能下降。因此 ConcurrentHashMap 使用分散计数，这样，不同线程可以尝试更新不同的 CounterCell，减少对单一计数位置的竞争。
+
 2、扰动函数————hash计算，通过移位和异或的方式将高位信息混入低位中，参与`table[i]`的`i`计算
+
 3、`Node.val`已经是`volatile`，但是不能说明`table[i]`是`volatile`的，所以需要用`Unsafe`直接操作，这也帮助了`get()`操作不需要`synchronized`操作
+
 4、ConcurrentHashMap 的扩容不是一次性复制整个 table，而是以 bin（桶）为基本单位进行迁移。
+
 5、链表树化，和树退化成链表的阈值不同，是为了避免震荡————树化是8，退化是6
+
 6、sizeCtl 在整个生命周期中的变化：
 - 0:尚未初始化
 - -1:正在初始化table ———— 逻辑在initTable中，多个线程已CAS的方式去抢占修改，谁把sizeCtl成功改成-1，谁就有初始化哈希表的门票
