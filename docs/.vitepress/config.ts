@@ -128,7 +128,8 @@ export default defineConfig({
           { text: '线程安全问题和解决', link: '/并发编程/线程安全问题和解决' },
           { text: 'ReentrantLock原理分析', link: '/并发编程/ReentrantLock原理分析' },
           { text: '线程池方方面面', link: '/并发编程/线程池方方面面' },
-          { text: 'JUC篇', link: '/并发编程/JUC篇' }
+          { text: 'JUC篇', link: '/并发编程/JUC篇' },
+          { text: 'ConcurrentHashMap分析', link: '/并发编程/ConcurrentHashMap分析' }
         ]
       },
       {
